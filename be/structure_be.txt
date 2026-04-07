@@ -1,0 +1,47 @@
+apps/backend/src/
+├── core/                   # Chứa các thứ dùng chung cho toàn bộ App
+│   ├── guards/             # Chặn quyền (VD: JwtAuthGuard, RoleGuard)
+│   ├── interceptors/       # Format data trả về (VD: TransformResponseInterceptor)
+│   ├── filters/            # Bắt lỗi Global (VD: HttpExceptionFilter)
+│   ├── middleware/         # Rate limiting, request logging
+│   ├── decorators/         # Custom decorators (VD: @CurrentUser(), @Roles())
+│   └── config/             # Load biến môi trường (ConfigModule)
+├── shared/                 # Chức năng tiện ích dùng chung
+│   ├── database/           # Kết nối Oracle / TypeORM (DataSource config)
+│   ├── mailer/             # Dịch vụ gửi email nội bộ
+│   ├── scheduler/          # Cron jobs (VD: sync dữ liệu ZKTeco tự động)
+│   └── utils/              # Các hàm helper (format ngày tháng, mã hóa)
+├── modules/                # THƯ MỤC QUAN TRỌNG NHẤT: Chứa các nghiệp vụ
+│   ├── auth/               # Nghiệp vụ Đăng nhập & LDAP
+│   │   ├── dto/            # LoginDto, TokenDto
+│   │   ├── strategies/     # JWT Strategy, LDAP Strategy (Passport)
+│   │   ├── auth.controller.ts
+│   │   ├── auth.service.ts
+│   │   └── auth.module.ts
+│   ├── employees/          # Nghiệp vụ Quản lý Hồ sơ nhân sự
+│   │   ├── dto/            # Data Transfer Object (Validate data gửi lên)
+│   │   ├── entities/       # TypeORM Model (Bảng DB)
+│   │   ├── repositories/   # Data-access layer (tách riêng khỏi service)
+│   │   ├── employee.controller.ts  # API endpoints (GET, POST...)
+│   │   ├── employee.service.ts     # Xử lý logic
+│   │   └── employee.module.ts      # Khai báo module
+│   ├── attendance/         # Nghiệp vụ Chấm công & Kết nối ZKTeco
+│   │   ├── dto/            # AttendanceQueryDto, SyncDto
+│   │   ├── entities/       # AttendanceRecord entity
+│   │   ├── repositories/   # Data-access layer
+│   │   ├── attendance.controller.ts
+│   │   ├── attendance.service.ts
+│   │   └── attendance.module.ts
+│   ├── payroll/            # Nghiệp vụ Tính lương
+│   │   ├── dto/            # PayrollDto, SalaryDto
+│   │   ├── entities/       # PayrollRecord entity
+│   │   ├── repositories/   # Data-access layer
+│   │   ├── payroll.controller.ts
+│   │   ├── payroll.service.ts
+│   │   └── payroll.module.ts
+│   └── reports/            # Nghiệp vụ Xuất báo cáo (Excel / PDF)
+│       ├── dto/            # ReportQueryDto (filter theo tháng, phòng ban...)
+│       ├── reports.controller.ts   # API endpoints export
+│       ├── reports.service.ts      # Xử lý tạo file Excel/PDF
+│       └── reports.module.ts
+└── main.ts                 # File khởi động ứng dụng

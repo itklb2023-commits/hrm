@@ -1,0 +1,28 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+
+@Module({
+  imports: [
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        type: 'mysql',
+        host: config.get<string>('database.host'),
+        port: config.get<number>('database.port'),
+        username: config.get<string>('database.username'),
+        password: config.get<string>('database.password'),
+        database: config.get<string>('database.name'),
+        entities: [__dirname + '/../../**/*.entity{.ts,.js}'],
+        synchronize: config.get<boolean>('database.synchronize'),
+        charset: 'utf8mb4',
+        timezone: '+07:00',
+        logging: config.get<string>('app.env') === 'development',
+        retryAttempts: 3,
+        retryDelay: 3000,
+      }),
+    }),
+  ],
+})
+export class DatabaseModule {}

@@ -1,0 +1,38 @@
+apps/frontend/src/
+├── assets/                 # Hình ảnh, icon, font
+├── layouts/                # Khung giao diện (Sidebar, Header, Footer)
+├── router/                 # Quản lý luồng chuyển trang (React Router)
+│   └── index.tsx           # Route guards (PrivateRoute, redirect nếu chưa login)
+├── store/                  # Global state (auth token, thông tin user đang đăng nhập)
+├── shared/                 # Chứa các UI dùng chung toàn dự án
+│   ├── components/         # BaseButton, BaseTable, ModalConfirm...
+│   ├── hooks/              # Custom hooks (useAuth, useFetch)
+│   ├── constants/          # Route names, API endpoints, enum labels
+│   ├── types/              # TypeScript type definitions dùng chung
+│   └── utils/              # Hàm tiện ích chung
+├── features/               # THƯ MỤC QUAN TRỌNG NHẤT: Phân rã theo nghiệp vụ
+│   ├── auth/               # Tính năng Đăng nhập & LDAP
+│   │   ├── api/            # Các hàm gọi API auth
+│   │   ├── components/     # LoginForm, ForgotPassword...
+│   │   └── views/          # LoginPage.tsx
+│   ├── employees/          # Tính năng Quản lý nhân viên
+│   │   ├── api/            # Các hàm gọi API riêng cho nhân viên
+│   │   ├── components/     # Component nội bộ (EmployeeForm, EmployeeList)
+│   │   ├── store/          # Quản lý state riêng (Redux slice)
+│   │   └── views/          # Các trang UI (EmployeeDetailPage.tsx)
+│   ├── attendance/         # Tính năng Chấm công
+│   │   ├── api/            # Các hàm gọi API chấm công & ZKTeco
+│   │   ├── components/     # AttendanceTable, AttendanceFilter...
+│   │   ├── store/          # Quản lý state chấm công
+│   │   └── views/          # AttendancePage.tsx, PersonalAttendancePage.tsx
+│   ├── payroll/            # Tính năng Bảng lương
+│   │   ├── api/            # Các hàm gọi API tính lương
+│   │   ├── components/     # PayrollTable, SalaryDetail...
+│   │   ├── store/          # Quản lý state lương
+│   │   └── views/          # PayrollPage.tsx
+│   └── reports/            # Tính năng Báo cáo (Excel / PDF)
+│       ├── api/            # Các hàm gọi API export
+│       ├── components/     # ReportFilter, ExportButton...
+│       └── views/          # ReportPage.tsx
+├── main.tsx                # File khởi động ứng dụng
+└── App.tsx                 # Root component
